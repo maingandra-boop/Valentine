@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>--</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        font-family: 'Segoe UI', sans-serif;
+        color: #fce7f3;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.08);
+        padding: 10px 18px;
+        border-radius: 20px;
+        color: #fce7f3;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: 0.3s;
+        z-index: 10;
+    }
+
+    .back:hover {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 0 20px rgba(236,72,153,0.8);
+    }
+
+    .box {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(12px);
+        padding: 40px;
+        border-radius: 25px;
+        width: 360px;
+        text-align: center;
+        box-shadow: 0 0 35px rgba(236,72,153,0.35);
+        animation: fadeUp 1.5s ease forwards;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        color: #fbcfe8;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #f9a8d4;
+        margin-bottom: 25px;
+        line-height: 1.6;
+    }
+
+    .options button {
+        width: 100%;
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 20px;
+        border: none;
+        background: rgba(255,255,255,0.08);
+        color: #fce7f3;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .options button:hover {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 0 18px rgba(236,72,153,0.8);
+        transform: scale(1.04);
+    }
+
+    .message {
+        margin-top: 15px;
+        font-size: 15px;
+        display: none;
+    }
+
+    /* BENAR */
+    .correct {
+        display: none;
+        margin-top: 20px;
+        animation: fadeUp 1s ease forwards;
+    }
+
+    iframe {
+        border-radius: 16px;
+        margin-top: 15px;
+    }
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back">← Back</a>
+
+<div class="box">
+    <h1>🎁 SURPRISE</h1>
+    <p>
+        Sekarang tebak  
+        kira-kira ini surprise apa? 
+    </p>
+
+    <!-- SALAH -->
+    <div class="options" id="wrongOptions">
+        <button onclick="chooseWrong(1)">Tf uang 100 juta</button>
+        <button onclick="chooseWrong(2)">Grab Donat J.CO</button>
+        <button onclick="chooseWrong(3)">Tf uang lagi tapi 101 juta</button>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <!-- BENAR -->
+    <div class="correct" id="correctOption">
+        <button onclick="showPlaylist()"
+            style="width:100%; padding:12px; border-radius:20px;
+            border:none; background:linear-gradient(135deg,#22c55e,#16a34a);
+            color:white; font-size:15px; cursor:pointer;">
+            apa ini??
+        </button>
+    </div>
+
+    <div class="correct" id="playlist">
+        <p style="margin-bottom:10px;">
+    tedeng playlist 🤍
+</p>
+
+<!-- EMBED PLAYER -->
+<iframe  
+    src="https://open.spotify.com/embed/playlist/6mYh36oXM4ZAZBxzMFWELH"
+    width="100%" height="352" frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    style="border-radius:16px;">
+</iframe>
+
+<!-- LINK KLIK KE SPOTIFY -->
+<a href="https://open.spotify.com/playlist/6mYh36oXM4ZAZBxzMFWELH"
+   target="_blank"
+   style="
+    display:block;
+    margin-top:12px;
+    padding:10px;
+    border-radius:20px;
+    text-decoration:none;
+    background:linear-gradient(135deg,#1db954,#1ed760);
+    color:white;
+    font-weight:600;
+    text-align:center;
+    box-shadow:0 0 15px rgba(29,185,84,0.6);
+   ">
+   🎧 Buka playlist di Spotify
+</a>
+
+<!-- COPY LINK -->
+<input type="text" 
+       value="https://open.spotify.com/playlist/6mYh36oXM4ZAZBxzMFWELH"
+       readonly
+       onclick="this.select()"
+       style="
+        margin-top:10px;
+        width:100%;
+        padding:10px;
+        border-radius:12px;
+        border:none;
+        background:rgba(255,255,255,0.08);
+        color:#fce7f3;
+        text-align:center;
+        cursor:pointer;
+       ">
+<p style="font-size:12px; color:#f9a8d4;">Klik untuk copy link 💗</p>
+
+    </div>
+</div>
+
+<script>
+let clicked = new Set();
+
+function chooseWrong(num) {
+    clicked.add(num);
+
+    const msg = document.getElementById("message");
+    msg.style.display = "block";
+    msg.style.color = "#fda4af";
+    msg.innerHTML = "Hehe… bukan itu 😌 coba yang lain 💕";
+
+    if (clicked.size === 3) {
+        document.getElementById("correctOption").style.display = "block";
+        msg.style.color = "#86efac";
+        msg.innerHTML = "Hems… kayaknya masih ada satu lagi di bawah 👀💗";
+    }
+}
+
+function showPlaylist() {
+    document.getElementById("playlist").style.display = "block";
+}
+</script>
+
+</body>
+</html>

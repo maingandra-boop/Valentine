@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>--</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:radial-gradient(circle,#1e293b,#020617);
+    font-family:'Segoe UI',sans-serif;
+    color:#fce7f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.08);
+        padding: 10px 18px;
+        border-radius: 20px;
+        color: #fce7f3;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: 0.3s;
+        z-index: 10;
+    }
+
+    .back:hover {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 0 20px rgba(236,72,153,0.8);
+    }
+
+.screen{
+    width:380px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(14px);
+    padding:35px;
+    border-radius:28px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(236,72,153,.45);
+    animation:fade .8s;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+    color:#fbcfe8;
+}
+
+.question{
+    font-size:18px;
+    color:#f9a8d4;
+    margin:25px 0;
+}
+
+.answers{
+    position:relative;
+    height:220px;
+}
+
+button{
+    position:absolute;
+    padding:12px 18px;
+    border-radius:20px;
+    border:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:linear-gradient(135deg,#ec4899,#db2777);
+    box-shadow:0 0 15px rgba(236,72,153,.8);
+}
+
+/* WRONG */
+.wrong{
+    animation:shake .4s;
+}
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-8px)}
+    50%{transform:translateX(8px)}
+    75%{transform:translateX(-6px)}
+    100%{transform:translateX(0)}
+}
+
+.cross{
+    position:fixed;
+    font-size:140px;
+    color:#fb7185;
+    animation:pop .6s;
+}
+@keyframes pop{
+    from{transform:scale(0);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+/* WIN */
+.heart{
+    position:fixed;
+    font-size:40px;
+    animation:explode 1s forwards;
+}
+@keyframes explode{
+    from{transform:scale(.2);opacity:0}
+    to{transform:scale(1.5);opacity:1}
+}
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back">← Back</a>
+
+<div id="app"></div>
+
+<script>
+let step = 0;
+let moveCount = 0;
+let unlocked = false;
+
+const questions = [
+{
+    q:"Siapa yg 24/7 kangen b terus? 😝",
+    answers:["nadyaa","universe","tffnsvrya"],
+    correct:2
+},
+{
+    q:"Siapa yang paling bikin aku senyum tanpa alasan? 🤭",
+    answers:["📱 HP","☕ Kopi","💖 Kamu"],
+    correct:2
+},
+{
+    q:"Kalau aku bilang \"aku capek\", maksudnya apa? 😌",
+    answers:["😴 Mau tidur","😢 Lagi sedih","🤍 Pengen kamu"],
+    correct:2
+}
+];
+
+startScreen();
+
+function startScreen(){
+    app.innerHTML=`
+    <div class="screen">
+        <h1>😆💖</h1>
+        <p style="font-size:18px;color:#f9a8d4;">
+            sekarang ktg main tebak tebakan
+        </p>
+        <button style="position:static;margin-top:25px"
+            onclick="loadQuestion()">
+            Mulai 🎮
+        </button>
+    </div>`;
+}
+
+function loadQuestion(){
+    moveCount=0;
+    unlocked=false;
+    const data=questions[step];
+
+    app.innerHTML=`
+    <div class="screen">
+        <h1>💘 Question ${step+1}</h1>
+        <div class="question">${data.q}</div>
+        <div class="answers" id="answers"></div>
+    </div>`;
+
+    data.answers.forEach((a,i)=>{
+        const btn=document.createElement("button");
+        btn.innerText=a;
+        btn.style.top=Math.random()*160+"px";
+        btn.style.left=Math.random()*220+"px";
+
+        if(i===data.correct){
+            btn.onclick=()=>tryCorrect(btn);
+            btn.id="correct";
+        }else{
+            btn.onclick=()=>wrong(btn);
+        }
+
+        answers.appendChild(btn);
+    });
+}
+
+function wrong(btn){
+    btn.classList.add("wrong");
+
+    const cross=document.createElement("div");
+    cross.className="cross";
+    cross.innerHTML="❌";
+    document.body.appendChild(cross);
+
+    setTimeout(()=>{
+        btn.classList.remove("wrong");
+        cross.remove();
+    },600);
+}
+
+function tryCorrect(btn){
+    if(unlocked){
+        win();
+        return;
+    }
+
+    moveCount++;
+    btn.style.top=Math.random()*160+"px";
+    btn.style.left=Math.random()*220+"px";
+
+    if(moveCount>=4){
+        unlocked=true;
+    }
+}
+
+function win(){
+    for(let i=0;i<12;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*window.innerWidth+"px";
+        h.style.top=Math.random()*window.innerHeight+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1000);
+    }
+
+    setTimeout(()=>{
+        step++;
+        if(step<questions.length){
+            loadQuestion();
+        }else{
+            endGame();
+        }
+    },800);
+}
+
+function endGame(){
+    app.innerHTML=`
+    <div class="screen">
+        <h1>🎉💞</h1>
+        <p style="color:#f9a8d4;font-size:18px">
+            Semua jawaban benar karena<br>
+            jawabannya memang <b>KAMU 🤍</b>
+        </p>
+    </div>`;
+}
+</script>
+
+</body>
+</html>

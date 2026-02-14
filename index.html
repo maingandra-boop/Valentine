@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Day</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #020617, #000000);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fce7f3;
+    }
+
+    .lock-box {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+        text-align: center;
+        width: 320px;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+        font-size: 26px;
+        letter-spacing: 2px;
+        color: #fbcfe8;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        text-align: center;
+        background: rgba(255,255,255,0.1);
+        color: white;
+        margin-bottom: 15px;
+    }
+
+    input::placeholder {
+        color: #f9a8d4;
+        opacity: 0.7;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px rgba(236,72,153,0.8);
+    }
+
+    .error {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #fb7185;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="lock-box">
+    <h1>🔐 Enter Secret Code</h1>
+    <input type="password" id="code" placeholder="">
+    <button onclick="unlock()">Unlock 💖</button>
+    <div class="error" id="error">Ehem...</div>
+</div>
+
+<script>
+const SECRET_CODE = "valentine";
+
+function unlock() {
+    const input = document.getElementById("code").value;
+    const error = document.getElementById("error");
+
+    if (input === SECRET_CODE) {
+        window.location.href = "home.html";
+    } else {
+        error.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>--</title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        font-family: 'Segoe UI', sans-serif;
+        color: #fce7f3;
+    }
+
+    /* BACK */
+    .back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.08);
+        padding: 10px 18px;
+        border-radius: 20px;
+        color: #fce7f3;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: 0.3s;
+        z-index: 10;
+    }
+
+    .back:hover {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 0 20px rgba(236,72,153,0.8);
+    }
+
+    /* HEADER */
+    .header {
+        text-align: center;
+        padding: 50px 20px 20px;
+    }
+
+    .header h1 {
+        font-size: 36px;
+        color: #fbcfe8;
+        letter-spacing: 2px;
+    }
+
+    .header p {
+        color: #f9a8d4;
+        opacity: 0.9;
+    }
+
+    /* GRID */
+    .gallery {
+        max-width: 1100px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 0 20px 40px;
+    }
+
+    /* FRAME POLAROID */
+    .frame {
+        background: #ffffff;
+        border-radius: 6px;
+        padding: 12px 12px 30px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.45);
+        transition: 0.35s;
+    }
+
+    .frame:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0 25px 45px rgba(236,72,153,0.5);
+    }
+
+    .frame img {
+    width: 100%;
+    height: 210px;   /* diperkecil */
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+    .caption {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #6b7280;
+        letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+    .footer {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #f472b6;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back">← Back</a>
+
+<div class="header">
+    <h1>INI KTG PU FOTO</h1>
+    <p>B pilih foto yg b suka jadi sn boleh protes</p>
+</div>
+
+<div class="gallery">
+    <div class="frame"><img src="foto1.jpeg"><div class="caption">Ini waktu ktg pertama kali fotbar. Tengs banyak banyak untuk monigue, patrix, iverd, dg daniel yg su bantu untuk jadikan ini fotbar pertama.</div></div>
+    <div class="frame"><img src="foto2.jpeg"><div class="caption">Ini foto pas ktg makan es krim di aicha sebelum b pi lembata, terus dapat hadiah ulang tahun. Foto yg ini b suka tapi sn suka.</div></div>
+    <div class="frame"><img src="foto3.jpg"><div class="caption">Ini pasti lu ingat (harusnya e) karena ini foto pas ilkom cup. Ini foto yg b paling suka dan pertama kali b post foto tapi sn cf.</div></div>
+    <div class="frame"><img src="foto4.jpeg"><div class="caption">Ini pas belajar date ceritanya padahal b pi hanya untuk makan dan tidur dan ganggu org belajar. Pertama kali ju masuk tffnsvrya pu cf (bangga).</div></div>
+    <div class="frame"><img src="foto5.jpeg"><div class="caption">Ini foto waktu ktg di cafe. Pertama kali b join sirkel food vloger. Ini ju rencana mo belajar ma belajar sebentar sa sisa seperti biasa mengantuk dan tidur.</div></div>
+    <div class="frame"><img src="foto6.jpeg"><div class="caption">Ini foto waktu ktg jalan jalan angkatan pi pantai. Liat ini foto ni keknya mmg b sn bisa kalo foto babae. B lebih enjoy waktu jalan pi pantai dg jalan pulang daripada pas di pantai karena ehem. </div></div>
+    <div class="frame"><img src="foto7.jpeg"><div class="caption">Ini waktu ktg foto angkatan pake baju angkatan. Jujur sebelum foto b sangat sangat malu mo minta fotbar tapi karena b pu tim dong suru pi jadi b pi sa dan hasilnya dapat ini foto.</div></div>
+    <div class="frame"><img src="foto8.jpeg"><div class="caption">Ini ceritanya mo outfit batik jadi su rencana pake batik mmg. Dapat peluk dari ana ganteng ni kapan le o.</div></div>
+    <div class="frame"><img src="foto9.jpeg"><div class="caption">Ini dia foto melet pertama kita brok. Makan bakso dari jam 2 lewat sampe mo jam 5 gara gara tggu hujan berenti sampe minta ijin di mba yg punya tempat (ilkom na a).</div></div>
+    <div class="frame"><img src="foto10.jpeg"><div class="caption">Ini ktg pu photobooth pertama #OnceBitten. Senang sekali ini karna b harus menahan rindu selama naik gunung, jadi pas turun gunung langsung infokan jalan.</div></div>
+    <div class="frame"><img src="foto11.jpeg"><div class="caption">INI DIAAA. Hari dimana Kupang dapat couple baru. Akhirnya b bisa senyum babae ju di ini foto</div></div>
+    <div class="frame"><img src="foto12.jpeg"><div class="caption">Ini tukar kado date di pertengahan januari padahal rencananya untuk tahun baru pu. Memang hebat.</div></div>
+    <div class="frame"><img src="foto13.jpeg"><div class="caption">Ini waktu baru abis konsul KRS. Mo pi liat sunset dg b pu iris ma datang dg matahari masi di atas. Untung bae ada pohon dan kucing yang menemani (untung bukan nene jalan bawa)</div></div>
+    <div class="frame"><img src="foto14.jpeg"><div class="caption">Ini first time b Valentine Date dg Pacar. Minta maaf karna waktu lu minta foto lu dg bunga b sn mau foto, terus minta maaf pas ktg foto b pegang kamera sn betul, sn senyum babae, paksa lu kasi abis itu kopi padahal harusnya b bisa kasi abis kalo minum pelan pelan, minta maaf pas su duduk agak lama b su diam diam, minta maaf su paksa lu pi belakang flothia padahal lu su bilang disana bapanas, pokoknya minta maaf banyak banyak sekali dan terima kasihhhhh su mau jadi b pu pacar (b kek sedih e ketik ini)</div></div>
+    <div class="frame"><img src="foto15.jpeg"><div class="caption">Ini bonus untuk b pu pacar tercinta, tersayang, terimut, tercantik, terlucu, termenggemaskan, tersemua semua</div></div>
+</div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>--</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #0f172a, #020617);
+        font-family: 'Segoe UI', sans-serif;
+        color: #fce7f3;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        position: relative;
+        max-width: 520px;
+        padding: 40px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 35px rgba(236,72,153,0.35);
+        animation: fadeUp 2s ease forwards;
+        z-index: 2;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #fbcfe8;
+        letter-spacing: 2px;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #f9a8d4;
+        margin-bottom: 15px;
+    }
+
+    .signature {
+        margin-top: 25px;
+        text-align: right;
+        font-style: italic;
+        color: #f472b6;
+    }
+
+    /* ===== ANIMASI LOOPY ===== */
+    .loop-heart {
+        position: absolute;
+        font-size: 22px;
+        opacity: 0.7;
+        animation: loop 8s linear infinite;
+        filter: drop-shadow(0 0 10px rgba(255,105,180,0.8));
+    }
+
+    @keyframes loop {
+        0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+        10%  { opacity: 0.8; }
+        50%  { transform: translateY(-120px) translateX(40px) scale(1.3); }
+        90%  { opacity: 0.8; }
+        100% { transform: translateY(-240px) translateX(-20px) scale(1); opacity: 0; }
+    }
+
+    /* posisi love */
+    .h1 { bottom: -30px; left: 10%; animation-delay: 0s; }
+    .h2 { bottom: -30px; left: 45%; animation-delay: 2.5s; }
+    .h3 { bottom: -30px; left: 75%; animation-delay: 5s; }
+
+    /* tombol back */
+    .back {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background: rgba(255,255,255,0.08);
+        padding: 10px 18px;
+        border-radius: 20px;
+        color: #fce7f3;
+        text-decoration: none;
+        backdrop-filter: blur(8px);
+        transition: 0.3s;
+    }
+
+    .back:hover {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 0 20px rgba(236,72,153,0.8);
+    }
+</style>
+</head>
+<body>
+
+<a href="home.html" class="back">← Back</a>
+
+<div class="card">
+    <h1> 💕</h1>
+
+    <p>
+        Happy Valentine Day 
+    </p>
+
+    <p>
+        Di hari valentine ini, ingat makan nasi 
+        bukan makan coklat sa 
+    </p>
+
+    <p>
+        Lov u banyak banyak
+    </p>
+
+    <div class="signature">— Mas Pacar</div>
+</div>
+
+<!-- loopy hearts -->
+<div class="loop-heart h1">💗</div>
+<div class="loop-heart h2">💖</div>
+<div class="loop-heart h3">💕</div>
+
+</body>
+</html>
